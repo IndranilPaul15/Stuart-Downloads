@@ -1,0 +1,81 @@
+name: Windows release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stuart-windows-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check out the approved Windows release revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: IndranilPaul15/VR-Stuart-2.0
+          ref: b571bb0c798633aa8f4e03da9e2696951b9d85e8
+          ssh-key: ${{ secrets.STUART_WINDOWS_SOURCE_READ_KEY }}
+          persist-credentials: false
+          path: desktop
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11'
+          architecture: x64
+          cache: pip
+          cache-dependency-path: desktop/requirements.lock
+
+      - name: Test and build the Windows installer
+        working-directory: desktop
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python -m venv .venv
+          .venv/Scripts/python.exe -m pip install -r requirements.lock
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./build.ps1 -Configuration Final -VersionedRelease
+
+      - name: Package the Windows portable build
+        working-directory: desktop/dist/stuart-3/releases/3.0.4
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $names = @('STUART-Setup.exe', 'STUART-3.0.4-windows-x64.zip')
+          Copy-Item installer/STUART-Setup.exe $names[0]
+          Compress-Archive -Path STUART -DestinationPath $names[1] -CompressionLevel Fastest
+          $checksums = foreach ($name in $names) {
+            $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $name).Hash.ToLowerInvariant()
+            "$hash  $name"
+          }
+          Set-Content -LiteralPath SHA256SUMS-Windows.txt -Value $checksums -Encoding ascii
+
+      - name: Publish both verified Windows downloads
+        working-directory: desktop/dist/stuart-3/releases/3.0.4
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          gh release upload v3.0.4 STUART-Setup.exe STUART-3.0.4-windows-x64.zip SHA256SUMS-Windows.txt --clobber
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $release = gh api "repos/$env:GH_REPO/releases?per_page=100" | ConvertFrom-Json | Where-Object tag_name -eq 'v3.0.4'
+          if (!$release) { throw 'Release draft missing' }
+          $assets = gh api "repos/$env:GH_REPO/releases/$($release.id)/assets" | ConvertFrom-Json
+          foreach ($line in (Get-Content -LiteralPath SHA256SUMS-Windows.txt)) {
+            $digest, $name = $line.Split(' ', 2)
+            $file = Get-Item -LiteralPath $name.Trim()
+            $asset = $assets | Where-Object name -eq $file.Name
+            if ($asset.state -ne 'uploaded' -or $asset.size -ne $file.Length -or $asset.digest -ne "sha256:$digest") {
+              throw "GitHub release verification failed for $($file.Name)"
+            }
+          }
+          gh release edit v3.0.4 --draft=false --latest
+          exit $LASTEXITCODE
