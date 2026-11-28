@@ -1,0 +1,164 @@
+name: Linux release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  STUART_LINUX_APT: >-
+    file fonts-dejavu-core libegl1 libgl1 libportaudio2 libx11-6 libxi6 libxtst6
+    libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0
+    libxcb-render-util0 libxcb-shape0 libxcb-xfixes0 libxcb-xinerama0 libxcb-xkb1
+    libxkbcommon-x11-0 xauth xvfb
+
+jobs:
+  package:
+    name: Build and test on Ubuntu 22.04 x86_64
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    outputs:
+      release_tag: ${{ steps.package.outputs.release_tag }}
+
+    steps:
+      - name: Check out the source and models
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: IndranilPaul15/VR-Stuart-2.0
+          ref: 202f56b91a5df5c37c549e475259e97f84373da2
+          ssh-key: ${{ secrets.STUART_WINDOWS_SOURCE_READ_KEY }}
+          persist-credentials: false
+
+      - name: Set up Python 3.11 x64
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+          architecture: x64
+          cache: pip
+          cache-dependency-path: packaging/requirements-linux-x86_64.lock
+
+      - name: Install native libraries and Xvfb
+        run: |
+          read -r -a packages <<< "$STUART_LINUX_APT"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends binutils "${packages[@]}"
+
+      - name: Install pinned Python wheels
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r packaging/requirements-linux-x86_64.lock
+
+      - name: Verify the X11 input guard
+        env:
+          PYTHONPATH: src
+          QT_QPA_PLATFORM: xcb
+          VRSTUART_TEST_X11: "1"
+          XDG_SESSION_TYPE: x11
+        run: xvfb-run -a .venv/bin/python -m pytest -q tests/test_linux_runtime.py
+
+      - name: Build the Linux release archive
+        id: package
+        env:
+          PYTHON: .venv/bin/python
+        run: |
+          bash scripts/build-linux.sh
+          version=$(.venv/bin/python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
+          printf 'release_tag=v%s\n' "$version" >> "$GITHUB_OUTPUT"
+
+      - name: Smoke-test the archived package
+        run: bash scripts/test-linux-bundle.sh dist/stuart-3/linux/*.tar.gz
+
+      - name: Upload the Linux release archive and checksum
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: STUART-linux-x86_64
+          path: |
+            dist/stuart-3/linux/*.tar.gz
+            dist/stuart-3/linux/*.tar.gz.sha256
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: Upload Ubuntu 22.04 smoke results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: STUART-linux-smoke-ubuntu-22.04
+          path: |
+            build/smoke/linux/run.*/*.log
+            build/smoke/linux/run.*/*.png
+          if-no-files-found: ignore
+
+  smoke-noble:
+    name: Test the same archive on Ubuntu 24.04 x86_64
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out the smoke script
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: IndranilPaul15/VR-Stuart-2.0
+          ref: 202f56b91a5df5c37c549e475259e97f84373da2
+          ssh-key: ${{ secrets.STUART_WINDOWS_SOURCE_READ_KEY }}
+          persist-credentials: false
+
+      - name: Install native libraries and Xvfb
+        run: |
+          read -r -a packages <<< "$STUART_LINUX_APT"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends "${packages[@]}"
+
+      - name: Download the Ubuntu 22.04 build
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: STUART-linux-x86_64
+          path: linux-artifacts
+
+      - name: Smoke-test the archived package
+        run: bash scripts/test-linux-bundle.sh linux-artifacts/*.tar.gz
+
+      - name: Upload Ubuntu 24.04 smoke results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: STUART-linux-smoke-ubuntu-24.04
+          path: |
+            build/smoke/linux/run.*/*.log
+            build/smoke/linux/run.*/*.png
+          if-no-files-found: ignore
+
+  release:
+    name: Attach the tested archive to an existing release
+    needs: [package, smoke-noble]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check the selected release tag
+        env:
+          RELEASE_TAG: v3.0.4
+          EXPECTED_TAG: ${{ needs.package.outputs.release_tag }}
+        run: |
+          if [[ "$RELEASE_TAG" != "$EXPECTED_TAG" ]]; then
+            printf 'The packaged version must match %s.\n' "$EXPECTED_TAG" >&2
+            exit 1
+          fi
+
+      - name: Download the tested archive
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: STUART-linux-x86_64
+          path: linux-artifacts
+
+      - name: Upload release assets
+        working-directory: linux-artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: v3.0.4
+        run: |
+          sha256sum --check --strict -- *.tar.gz.sha256
+          gh release upload "$RELEASE_TAG" ./*.tar.gz ./*.tar.gz.sha256 --repo "$GITHUB_REPOSITORY"
