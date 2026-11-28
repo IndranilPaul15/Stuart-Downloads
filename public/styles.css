@@ -111,7 +111,7 @@ h1 em { color: var(--cyan); font-style: normal; }
   color: var(--muted);
 }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .9rem 1.2rem; margin-block-start: 1.8rem; }
-.release-stamp, .tag, .tracking-bar, figcaption, .preview-status { font-family: var(--mono); }
+.release-stamp, .tag, .tracking-bar, figcaption { font-family: var(--mono); }
 .release-stamp { color: var(--dim); font-size: .83rem; white-space: nowrap; }
 .release-stamp span { margin-inline: .18rem; color: #648c98; }
 .button {
@@ -216,10 +216,8 @@ h2 { font-size: clamp(2.05rem, 4vw, 3.25rem); line-height: 1.05; letter-spacing:
   border-block-start-color: var(--cyan);
   background: linear-gradient(145deg, #143139, #111a20 60%);
 }
-.download-preview { background: #0d1318; }
 .card-meta { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-block-end: 1.25rem; }
 .card-meta .icon { width: 1.65rem; height: 1.65rem; color: var(--cyan); }
-.download-preview .card-meta .icon { color: var(--dim); }
 .tag { padding: .27rem .46rem; border: 1px solid #40535d; color: var(--muted); font-size: .79rem; }
 .tag-primary { color: var(--cyan); border-color: #3a6872; background: #122a31; }
 h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); letter-spacing: -.035em; line-height: 1.2; }
@@ -228,17 +226,6 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); letter-spacing: -.035em; line-heig
 .card-action { justify-content: flex-start; padding-inline: .8rem; }
 .filetype { margin-inline-start: auto; font: .78rem/1 var(--mono); }
 .button-outline .filetype { color: var(--dim); }
-.preview-status {
-  display: flex;
-  align-items: center;
-  gap: .6rem;
-  padding: .7rem .85rem;
-  min-height: 3.15rem;
-  border: 1px dashed #394750;
-  color: var(--muted);
-  font-size: .81rem;
-}
-.preview-status .status-dot { color: #e9b671; }
 .requirements { margin-block-start: 1rem; color: var(--dim); font-size: .9rem; line-height: 1.5; }
 
 .controls { padding-block: clamp(2.65rem, 5vw, 4.25rem); background: #0b1014; border-block: 1px solid #26323a; }
@@ -315,7 +302,6 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); letter-spacing: -.035em; line-heig
   *, *::before, *::after { transition: none !important; }
 }
 
-[hidden] { display: none !important; }
 
 .site-nav a[aria-current="page"] { color: var(--text); text-decoration: underline; text-underline-offset: .35em; }
 .copyright { color: var(--dim); font: .82rem/1.5 var(--mono); }
