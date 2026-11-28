@@ -8,7 +8,7 @@ permissions:
 
 env:
   STUART_LINUX_APT: >-
-    file fonts-dejavu-core libegl1 libgl1 libportaudio2 libx11-6 libxi6 libxtst6
+    file fonts-dejavu-core libegl1 libgl1 libgles2 libportaudio2 libx11-6 libxi6 libxtst6
     libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0
     libxcb-render-util0 libxcb-shape0 libxcb-xfixes0 libxcb-xinerama0 libxcb-xkb1
     libxkbcommon-x11-0 xauth xvfb
@@ -26,7 +26,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: IndranilPaul15/VR-Stuart-2.0
-          ref: 202f56b91a5df5c37c549e475259e97f84373da2
+          ref: a33044cd945189d07d5f406d6479f23b098c224d
           ssh-key: ${{ secrets.STUART_WINDOWS_SOURCE_READ_KEY }}
           persist-credentials: false
 
@@ -100,7 +100,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: IndranilPaul15/VR-Stuart-2.0
-          ref: 202f56b91a5df5c37c549e475259e97f84373da2
+          ref: a33044cd945189d07d5f406d6479f23b098c224d
           ssh-key: ${{ secrets.STUART_WINDOWS_SOURCE_READ_KEY }}
           persist-credentials: false
 
