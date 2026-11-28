@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b0e">
+  <meta name="description" content="STUART is an offline desktop assistant with hand gesture controls, voice commands, and guided practice. Download STUART 3.0.4 for Windows x64.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="STUART — Offline desktop assistant">
+  <meta property="og:description" content="Control your desktop with hand gestures and offline voice commands. Get STUART for Windows x64.">
+  <title>STUART — Offline desktop assistant</title>
+  <link rel="icon" href="assets/stuart-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/space-grotesk.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top">
+        <img src="assets/stuart-mark.svg" width="36" height="36" alt="">
+        <span>STUART</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#controls">Controls</a>
+        <a class="nav-download" href="#downloads">Downloads</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Offline desktop assistant</p>
+          <h1 id="title">Your hands.<br><em>Your desktop.</em></h1>
+          <p class="hero-summary">Move, click, and scroll with hand gestures. Use voice commands for desktop shortcuts. STUART runs on your computer.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#downloads">
+              <span class="icon icon-download" aria-hidden="true"></span>
+              Download STUART
+            </a>
+            <span class="release-stamp">v3.0.4 <span aria-hidden="true">/</span> Windows x64</span>
+          </div>
+        </div>
+
+        <figure class="tracking">
+          <div class="tracking-bar" aria-hidden="true">
+            <span><span class="tracking-indicator"></span> Hand tracking</span>
+            <span class="tracking-mode">Double-click gesture</span>
+          </div>
+          <div class="tracking-view">
+            <div class="tracking-frame" aria-hidden="true">
+              <i></i><i></i><i></i><i></i>
+            </div>
+            <img class="hand-art" src="assets/gesture-tracking.webp" width="1024" height="800" alt="A hand tracked at its joints, with the index and middle fingers spread for a double-click." fetchpriority="high">
+          </div>
+          <figcaption>
+            <span>Gesture illustration</span>
+            <span class="tracking-scale" aria-hidden="true"></span>
+            <span class="tracking-coordinate" aria-hidden="true">21 landmarks</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="downloads wrap" id="downloads" aria-labelledby="download-title">
+      <div class="section-heading">
+        <h2 id="download-title">Download STUART</h2>
+        <a class="release-link" href="https://github.com/IndranilPaul15/Stuart-Downloads/releases/tag/v3.0.4">
+          <span class="icon icon-github" aria-hidden="true"></span>
+          GitHub release
+        </a>
+      </div>
+      <div class="downloads-grid">
+        <article class="download-card download-featured" aria-labelledby="setup-title">
+          <div class="card-meta">
+            <span class="icon icon-windows" aria-hidden="true"></span>
+            <span class="tag tag-primary">Windows x64</span>
+          </div>
+          <h3 id="setup-title">Windows setup</h3>
+          <p>Install STUART with a guided setup.</p>
+          <a class="button button-primary card-action" href="https://github.com/IndranilPaul15/Stuart-Downloads/releases/download/v3.0.4/STUART-Setup.exe">
+            <span class="icon icon-download" aria-hidden="true"></span>
+            Download setup
+            <span class="filetype" aria-hidden="true">.exe</span>
+          </a>
+        </article>
+        <article class="download-card" aria-labelledby="portable-title">
+          <div class="card-meta">
+            <span class="icon icon-archive" aria-hidden="true"></span>
+            <span class="tag">Windows x64</span>
+          </div>
+          <h3 id="portable-title">Windows portable</h3>
+          <p>Extract the ZIP and run STUART.exe.</p>
+          <a class="button button-outline card-action" href="https://github.com/IndranilPaul15/Stuart-Downloads/releases/download/v3.0.4/STUART-3.0.4-windows-x64.zip">
+            <span class="icon icon-download" aria-hidden="true"></span>
+            Download portable
+            <span class="filetype" aria-hidden="true">.zip</span>
+          </a>
+        </article>
+        <!-- Replace the preview status with a download link once a native Linux artifact is verified. -->
+        <article class="download-card download-preview" aria-labelledby="linux-title">
+          <div class="card-meta">
+            <span class="icon icon-terminal" aria-hidden="true"></span>
+            <span class="tag">Linux x86_64</span>
+          </div>
+          <h3 id="linux-title">Linux preview</h3>
+          <p>A native build is pending verification.</p>
+          <span class="preview-status"><span class="status-dot" aria-hidden="true"></span> Download unavailable</span>
+        </article>
+      </div>
+      <p class="requirements">Windows 10 or 11, 64-bit. Gestures use a webcam. Voice commands use a microphone.</p>
+    </section>
+
+    <section class="controls" id="controls" aria-labelledby="controls-title">
+      <div class="wrap">
+        <h2 id="controls-title">Desktop controls</h2>
+        <div class="controls-grid">
+          <article>
+            <span class="icon icon-target" aria-hidden="true"></span>
+            <h3>Hand gestures</h3>
+            <p>Move the cursor, click, drag, scroll, or open the on-screen keyboard.</p>
+          </article>
+          <article>
+            <span class="icon icon-voice" aria-hidden="true"></span>
+            <h3>Offline voice commands</h3>
+            <p>Open the keyboard or adjust volume with spoken shortcuts.</p>
+          </article>
+          <article>
+            <span class="icon icon-academy" aria-hidden="true"></span>
+            <h3>Gesture Academy</h3>
+            <p>Calibrate your reach and practise with targets inside STUART.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="wordmark" href="#top">
+        <img src="assets/stuart-mark.svg" width="30" height="30" alt="">
+        <span>STUART</span>
+      </a>
+      <a class="release-link" href="https://github.com/IndranilPaul15/Stuart-Downloads/releases">
+        <span class="icon icon-github" aria-hidden="true"></span>
+        All releases
+      </a>
+    </div>
+  </footer>
+</body>
+</html>
