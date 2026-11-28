@@ -314,3 +314,5 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); letter-spacing: -.035em; line-heig
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+[hidden] { display: none !important; }

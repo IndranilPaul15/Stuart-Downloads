@@ -6,12 +6,13 @@
   <meta name="theme-color" content="#080b0e">
   <meta name="description" content="STUART is an offline desktop assistant with hand gesture controls, voice commands, and guided practice. Download STUART 3.0.4 for Windows x64.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="STUART — Offline desktop assistant">
+  <meta property="og:title" content="STUART | Offline desktop assistant">
   <meta property="og:description" content="Control your desktop with hand gestures and offline voice commands. Get STUART for Windows x64.">
-  <title>STUART — Offline desktop assistant</title>
+  <title>STUART | Offline desktop assistant</title>
   <link rel="icon" href="assets/stuart-mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/space-grotesk.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="downloads.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,7 +68,7 @@
     <section class="downloads wrap" id="downloads" aria-labelledby="download-title">
       <div class="section-heading">
         <h2 id="download-title">Download STUART</h2>
-        <a class="release-link" href="https://github.com/IndranilPaul15/Stuart-Downloads/releases/tag/v3.0.4">
+        <a class="release-link" id="release-page" href="https://github.com/IndranilPaul15/Stuart-Downloads/releases">
           <span class="icon icon-github" aria-hidden="true"></span>
           GitHub release
         </a>
@@ -80,11 +81,12 @@
           </div>
           <h3 id="setup-title">Windows setup</h3>
           <p>Install STUART with a guided setup.</p>
-          <a class="button button-primary card-action" href="https://github.com/IndranilPaul15/Stuart-Downloads/releases/download/v3.0.4/STUART-Setup.exe">
+          <a class="button button-primary card-action" hidden data-asset="STUART-Setup.exe">
             <span class="icon icon-download" aria-hidden="true"></span>
             Download setup
             <span class="filetype" aria-hidden="true">.exe</span>
           </a>
+          <p class="preview-status" data-pending>Download pending</p>
         </article>
         <article class="download-card" aria-labelledby="portable-title">
           <div class="card-meta">
@@ -93,24 +95,30 @@
           </div>
           <h3 id="portable-title">Windows portable</h3>
           <p>Extract the ZIP and run STUART.exe.</p>
-          <a class="button button-outline card-action" href="https://github.com/IndranilPaul15/Stuart-Downloads/releases/download/v3.0.4/STUART-3.0.4-windows-x64.zip">
+          <a class="button button-outline card-action" hidden data-asset="STUART-3.0.4-windows-x64.zip">
             <span class="icon icon-download" aria-hidden="true"></span>
             Download portable
             <span class="filetype" aria-hidden="true">.zip</span>
           </a>
+          <p class="preview-status" data-pending>Download pending</p>
         </article>
-        <!-- Replace the preview status with a download link once a native Linux artifact is verified. -->
-        <article class="download-card download-preview" aria-labelledby="linux-title">
+        <article class="download-card" aria-labelledby="linux-title">
           <div class="card-meta">
             <span class="icon icon-terminal" aria-hidden="true"></span>
             <span class="tag">Linux x86_64</span>
           </div>
           <h3 id="linux-title">Linux preview</h3>
-          <p>A native build is pending verification.</p>
-          <span class="preview-status"><span class="status-dot" aria-hidden="true"></span> Download unavailable</span>
+          <p>Ubuntu x86_64. Desktop gestures require an Xorg session.</p>
+          <a class="button button-outline card-action" hidden data-asset="STUART-3.0.4-linux-x86_64.tar.gz">
+            <span class="icon icon-download" aria-hidden="true"></span>
+            Download Linux preview
+            <span class="filetype" aria-hidden="true">.tar.gz</span>
+          </a>
+          <p class="preview-status" data-pending>Verification pending</p>
         </article>
       </div>
       <p class="requirements">Windows 10 or 11, 64-bit. Gestures use a webcam. Voice commands use a microphone.</p>
+      <noscript><p>See the GitHub release for available downloads.</p></noscript>
     </section>
 
     <section class="controls" id="controls" aria-labelledby="controls-title">
